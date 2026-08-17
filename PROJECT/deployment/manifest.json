@@ -1,0 +1,284 @@
+{
+  "bundle_sha256": "acb3cd93592624eb38edf5187ed29ec1e846d271cf370ebc4dc13ff7adaba07f",
+  "classes": [
+    "healthy",
+    "miner",
+    "rust",
+    "phoma"
+  ],
+  "classification_mode": "multilabel",
+  "classifier": {
+    "architecture": "convnext_tiny",
+    "candidate": "convnext_tiny",
+    "image_size": 224,
+    "metrics": {
+      "accuracy": 0.9533678756476683,
+      "batch_size": 4,
+      "best_epoch": 14,
+      "decision_threshold": 0.5,
+      "disease_macro_f1": 0.9717759218753451,
+      "epochs_trained": 20,
+      "fps": 117.7246647701524,
+      "hamming_loss": 0.015544041450777202,
+      "image_size": 224,
+      "latency_ms": 8.494396666598428,
+      "macro_f1": 0.9788319414065089,
+      "micro_f1": 0.9778869778869779,
+      "min_class_recall": 0.9583333333333334,
+      "peak_vram_mb": 482.43701171875,
+      "size_mb": 106.19927501678467,
+      "test_accuracy": 0.905,
+      "test_disease_macro_f1": 0.9427938347953297,
+      "test_hamming_loss": 0.03166666666666667,
+      "test_macro_f1": 0.9506298588551181,
+      "test_micro_f1": 0.9476190476190476,
+      "test_min_class_recall": 0.9305555555555556,
+      "test_per_class": {
+        "healthy": {
+          "confusion_matrix": [
+            [
+              281,
+              3
+            ],
+            [
+              3,
+              113
+            ]
+          ],
+          "f1": 0.9741379310344828,
+          "precision": 0.9741379310344828,
+          "recall": 0.9741379310344828,
+          "support": 116
+        },
+        "miner": {
+          "confusion_matrix": [
+            [
+              255,
+              17
+            ],
+            [
+              6,
+              122
+            ]
+          ],
+          "f1": 0.9138576779026217,
+          "precision": 0.8776978417266187,
+          "recall": 0.953125,
+          "support": 128
+        },
+        "phoma": {
+          "confusion_matrix": [
+            [
+              294,
+              10
+            ],
+            [
+              0,
+              96
+            ]
+          ],
+          "f1": 0.9504950495049505,
+          "precision": 0.9056603773584906,
+          "recall": 1.0,
+          "support": 96
+        },
+        "rust": {
+          "confusion_matrix": [
+            [
+              328,
+              0
+            ],
+            [
+              5,
+              67
+            ]
+          ],
+          "f1": 0.9640287769784173,
+          "precision": 1.0,
+          "recall": 0.9305555555555556,
+          "support": 72
+        }
+      },
+      "total_params_m": 27.822435,
+      "trainable_params_m": 15.474435,
+      "training_seconds": 3746.7967905999976,
+      "validation_per_class": {
+        "healthy": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 43
+        },
+        "miner": {
+          "f1": 0.9532710280373832,
+          "precision": 0.9107142857142857,
+          "recall": 1.0,
+          "support": 51
+        },
+        "phoma": {
+          "f1": 0.9833333333333333,
+          "precision": 0.9672131147540983,
+          "recall": 1.0,
+          "support": 59
+        },
+        "rust": {
+          "f1": 0.9787234042553191,
+          "precision": 1.0,
+          "recall": 0.9583333333333334,
+          "support": 48
+        }
+      }
+    },
+    "quality_gate_passed": true,
+    "score": 0.9468490256512228,
+    "sha256": "b25d0ff17410bf7315919b17fadd2b6429f31d4c78b03f61ec3b871b62b5dc84"
+  },
+  "dataset": {
+    "classes": [
+      "healthy",
+      "miner",
+      "rust",
+      "phoma"
+    ],
+    "classification": {
+      "fingerprint": "3634dfd876282bc9354b727f80990d7147f35d565e5870569e9c37f92a9e7f7d",
+      "mask_background_rgb": [
+        229,
+        226,
+        221
+      ],
+      "positive_counts": {
+        "test": {
+          "healthy": 116,
+          "miner": 128,
+          "multi_disease": 12,
+          "phoma": 96,
+          "rust": 72
+        },
+        "train": {
+          "healthy": 241,
+          "miner": 281,
+          "multi_disease": 40,
+          "phoma": 329,
+          "rust": 260
+        },
+        "val": {
+          "healthy": 43,
+          "miner": 51,
+          "multi_disease": 8,
+          "phoma": 59,
+          "rust": 48
+        }
+      },
+      "records": 1664,
+      "source_name": "Coffee leaf diseases (Kaggle)",
+      "source_url": "https://www.kaggle.com/datasets/badasstechie/coffee-leaf-diseases",
+      "splits": {
+        "test": 400,
+        "train": 1071,
+        "val": 193
+      }
+    },
+    "classification_mode": "multilabel",
+    "dataset_fingerprint": "bbda9e14de1f5785126b3e1c090e51bbf24e1dc993331672cf64715565169fd5",
+    "disease_classes": [
+      "miner",
+      "rust",
+      "phoma"
+    ],
+    "evaluation_data_fingerprint": "d2b51957b856d329568928f63a537731b7c447ea9fbaab2c22c85f69aeca6800",
+    "evaluation_fingerprint": "1a9d7e5edb8d9d6a5df82c7ea85ef38329493785343f2ad873cc2025ed992588",
+    "evaluation_protocol": {
+      "classification_mode": "multilabel",
+      "crop_padding_ratio": 0.05,
+      "disease_classes": [
+        "miner",
+        "rust",
+        "phoma"
+      ],
+      "healthy_label": "healthy",
+      "mask_background": true,
+      "mask_background_rgb": [
+        229,
+        226,
+        221
+      ],
+      "mask_fill_rgb": [
+        124,
+        116,
+        104
+      ],
+      "min_crop_size": 32
+    },
+    "healthy_label": "healthy",
+    "schema_version": 3,
+    "segmentation": {
+      "fingerprint": "cc48fa32adb2ed7c6d4882e89aafc1f167cce0c3b9a0f3b744b9c36c97a2fd95",
+      "instances": 1662,
+      "records": 300,
+      "source_name": "BRACOT",
+      "source_url": "https://data.mendeley.com/datasets/pmkbyjpf6k/1",
+      "splits": {
+        "test": 45,
+        "train": 209,
+        "val": 46
+      },
+      "used_group_manifest": false
+    }
+  },
+  "deploy_ready": true,
+  "deployment_score": 0.8926914569779285,
+  "disease_classes": [
+    "miner",
+    "rust",
+    "phoma"
+  ],
+  "healthy_label": "healthy",
+  "preprocessing": {
+    "crop_padding_ratio": 0.05,
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "mask_background": true,
+    "mask_fill_rgb": [
+      124,
+      116,
+      104
+    ]
+  },
+  "schema_version": 3,
+  "segmenter": {
+    "candidate": "yolo11n_seg",
+    "image_size": 640,
+    "metrics": {
+      "image_size": 640,
+      "inference_time": 21.515667391371526,
+      "latency_ms": 21.515667391371526,
+      "map50": 0.901430254350698,
+      "map50_95": 0.8141354279651679,
+      "model_size_mb": 5.720798492431641,
+      "number_of_parameters": 2834763,
+      "precision": 0.8547393342601062,
+      "recall": 0.8093525179856115,
+      "size_mb": 5.720798492431641,
+      "test_map50": 0.9102971357973643,
+      "test_map50_95": 0.8571472778024651,
+      "test_precision": 0.831077984258901,
+      "test_recall": 0.852589641434263
+    },
+    "quality_gate_passed": true,
+    "score": 0.8317653031727399,
+    "sha256": "78e81f09a38a28cd23f49f837e84d0066a69e6da17c8c5819ad6d5e69bd4c3c0"
+  },
+  "thresholds": {
+    "classifier_confidence": 0.5,
+    "detector_confidence": 0.25
+  }
+}

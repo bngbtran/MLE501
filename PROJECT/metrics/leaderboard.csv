@@ -1,0 +1,7 @@
+candidate,type,score,quality_gate_passed,selected
+segmenter/yolo11n_seg,segmentation,0.8317653031727399,1,1
+segmenter/yolo11s_seg,segmentation,0.7555441758767394,1,0
+classifier/convnext_tiny,classification,0.9468490256512228,1,1
+classifier/densenet121,classification,0.7802870867391456,0,0
+classifier/efficientnet_v2_s,classification,0.8763116342067332,1,0
+classifier/regnet_y_3_2gf,classification,0.8219686446060449,1,0

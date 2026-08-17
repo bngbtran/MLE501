@@ -1,0 +1,287 @@
+{
+  "id": "730aab8716114144bdc67fe351c434bb",
+  "image": {
+    "file_size": 110458,
+    "filename": "benh-vang-la-rung-trai-3-dr-xanh.webp",
+    "height": 800,
+    "mode": "whole_image",
+    "width": 1200
+  },
+  "leaves": [
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 68,
+        "x2": 176,
+        "y1": 83,
+        "y2": 191
+      },
+      "bbox_xyxy": [
+        68,
+        83,
+        176,
+        191
+      ],
+      "classification_confidence": 0.5766836702823639,
+      "confidence": 0.5766836702823639,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_1.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_1.jpg",
+      "detector_confidence": 0.29979661107063293,
+      "display_label": "healthy",
+      "is_healthy": true,
+      "labels": [
+        "healthy"
+      ],
+      "leaf_id": 1,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_1.png",
+      "mask_area": 7567,
+      "prediction": "healthy",
+      "probabilities": {
+        "healthy": 0.5766836702823639,
+        "miner": 0.4233163297176361,
+        "phoma": 0.1506175845861435,
+        "rust": 0.2564034163951874
+      },
+      "segmentation_confidence": 0.29979661107063293
+    },
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 288,
+        "x2": 559,
+        "y1": 72,
+        "y2": 795
+      },
+      "bbox_xyxy": [
+        288,
+        72,
+        559,
+        795
+      ],
+      "classification_confidence": 0.7882399559020996,
+      "confidence": 0.7882399559020996,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_2.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_2.jpg",
+      "detector_confidence": 0.9510287642478943,
+      "display_label": "miner",
+      "is_healthy": false,
+      "labels": [
+        "miner"
+      ],
+      "leaf_id": 2,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_2.png",
+      "mask_area": 144782,
+      "prediction": "miner",
+      "probabilities": {
+        "healthy": 0.2117600440979004,
+        "miner": 0.7882399559020996,
+        "phoma": 0.22683537006378174,
+        "rust": 0.22778120636940002
+      },
+      "segmentation_confidence": 0.9510287642478943
+    },
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 568,
+        "x2": 764,
+        "y1": 112,
+        "y2": 763
+      },
+      "bbox_xyxy": [
+        568,
+        112,
+        764,
+        763
+      ],
+      "classification_confidence": 0.8083033561706543,
+      "confidence": 0.8083033561706543,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_3.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_3.jpg",
+      "detector_confidence": 0.7099403142929077,
+      "display_label": "miner + rust",
+      "is_healthy": false,
+      "labels": [
+        "miner",
+        "rust"
+      ],
+      "leaf_id": 3,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_3.png",
+      "mask_area": 48673,
+      "prediction": "miner+rust",
+      "probabilities": {
+        "healthy": 0.1916966438293457,
+        "miner": 0.7299681901931763,
+        "phoma": 0.34403446316719055,
+        "rust": 0.8083033561706543
+      },
+      "segmentation_confidence": 0.7099403142929077
+    },
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 648,
+        "x2": 775,
+        "y1": 3,
+        "y2": 325
+      },
+      "bbox_xyxy": [
+        648,
+        3,
+        775,
+        325
+      ],
+      "classification_confidence": 0.7987011671066284,
+      "confidence": 0.7987011671066284,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_4.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_4.jpg",
+      "detector_confidence": 0.3890778422355652,
+      "display_label": "phoma",
+      "is_healthy": false,
+      "labels": [
+        "phoma"
+      ],
+      "leaf_id": 4,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_4.png",
+      "mask_area": 14931,
+      "prediction": "phoma",
+      "probabilities": {
+        "healthy": 0.20129883289337158,
+        "miner": 0.2836880683898926,
+        "phoma": 0.7987011671066284,
+        "rust": 0.24028871953487396
+      },
+      "segmentation_confidence": 0.3890778422355652
+    },
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 709,
+        "x2": 929,
+        "y1": 409,
+        "y2": 705
+      },
+      "bbox_xyxy": [
+        709,
+        409,
+        929,
+        705
+      ],
+      "classification_confidence": 0.851656436920166,
+      "confidence": 0.851656436920166,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_5.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_5.jpg",
+      "detector_confidence": 0.7352067828178406,
+      "display_label": "phoma",
+      "is_healthy": false,
+      "labels": [
+        "phoma"
+      ],
+      "leaf_id": 5,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_5.png",
+      "mask_area": 41681,
+      "prediction": "phoma",
+      "probabilities": {
+        "healthy": 0.14834356307983398,
+        "miner": 0.43011507391929626,
+        "phoma": 0.851656436920166,
+        "rust": 0.07095466554164886
+      },
+      "segmentation_confidence": 0.7352067828178406
+    },
+    {
+      "accepted": true,
+      "bbox": {
+        "x1": 816,
+        "x2": 1200,
+        "y1": 349,
+        "y2": 463
+      },
+      "bbox_xyxy": [
+        816,
+        349,
+        1200,
+        463
+      ],
+      "classification_confidence": 0.8410375118255615,
+      "confidence": 0.8410375118255615,
+      "crop": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_6.jpg",
+      "crop_path": "/media/history/730aab8716114144bdc67fe351c434bb/crops/leaf_6.jpg",
+      "detector_confidence": 0.35302215814590454,
+      "display_label": "phoma",
+      "is_healthy": false,
+      "labels": [
+        "phoma"
+      ],
+      "leaf_id": 6,
+      "mask": "/media/history/730aab8716114144bdc67fe351c434bb/masks/leaf_6.png",
+      "mask_area": 24784,
+      "prediction": "phoma",
+      "probabilities": {
+        "healthy": 0.15896248817443848,
+        "miner": 0.40034201741218567,
+        "phoma": 0.8410375118255615,
+        "rust": 0.15135538578033447
+      },
+      "segmentation_confidence": 0.35302215814590454
+    }
+  ],
+  "message": null,
+  "model": {
+    "classifier": "convnext_tiny",
+    "classifier_confidence": 0.5,
+    "deploy_ready": true,
+    "detector_confidence": 0.25,
+    "segmenter": "yolo11n_seg",
+    "version": "3"
+  },
+  "processing": {
+    "classification_time_ms": 909.1616249934305,
+    "classifier": "convnext_tiny",
+    "fallback_to_single_leaf": false,
+    "mode": "whole_image",
+    "preprocess_time_ms": 5.5869589996291324,
+    "raw_instances": 6,
+    "requested_mode": "auto",
+    "resolved_mode": "whole_image",
+    "segmentation_time_ms": 60.78758400690276,
+    "segmenter": "yolo11n_seg",
+    "total_time_ms": 981.2899590033339,
+    "valid_instances": 6,
+    "visualization_time_ms": 45.35491700517014
+  },
+  "result_path": "/Users/bngbtran/BNGBTRAN/FSB/MLE501/PROJECT/CoffeeLeaf-AI/runs/history/730aab8716114144bdc67fe351c434bb/result.json",
+  "summary": {
+    "average_confidence": 0.7774370163679123,
+    "class_counts": {
+      "healthy": 1,
+      "miner": 2,
+      "phoma": 3,
+      "rust": 1
+    },
+    "detected_diseases": [
+      "miner",
+      "phoma",
+      "rust"
+    ],
+    "disease_counts": {
+      "miner": 2,
+      "phoma": 3,
+      "rust": 1
+    },
+    "diseased_leaves": 5,
+    "fallback_to_single_leaf": false,
+    "healthy_leaves": 1,
+    "mode": "whole_image",
+    "multi_disease_leaves": 1,
+    "total_leaves": 6
+  },
+  "visualizations": {
+    "boxes": "/media/history/730aab8716114144bdc67fe351c434bb/boxes.jpg",
+    "mask": "/media/history/730aab8716114144bdc67fe351c434bb/mask_overlay.jpg",
+    "mask_overlay": "/media/history/730aab8716114144bdc67fe351c434bb/mask_overlay.jpg",
+    "original": "/media/history/730aab8716114144bdc67fe351c434bb/original.webp",
+    "overlay": "/media/history/730aab8716114144bdc67fe351c434bb/overlay.jpg",
+    "thumbnail": "/media/history/730aab8716114144bdc67fe351c434bb/thumbnail.jpg"
+  }
+}

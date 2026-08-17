@@ -1,0 +1,8 @@
+{
+  "classifier_quality_gate_passed": 1,
+  "classifier_score": 0.9468490256512228,
+  "deploy_ready": 1,
+  "deployment_score": 0.8926914569779285,
+  "segmenter_quality_gate_passed": 1,
+  "segmenter_score": 0.8317653031727399
+}

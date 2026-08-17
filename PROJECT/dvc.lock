@@ -1,0 +1,399 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python pipeline.py prepare
+    deps:
+    - path: data/raw/classification
+      hash: md5
+      md5: ba36d4e5086a978bc82f25c2cd5280cc.dir
+      size: 256664275
+      nfiles: 8610
+    - path: data/raw/segmentation
+      hash: md5
+      md5: 07be637858a407fd5506555502b84c3a.dir
+      size: 1240105191
+      nfiles: 306
+    - path: pipeline.py
+      hash: md5
+      md5: 0dab36d72dff146d0d0f8d33c8d0bb62
+      size: 95139
+    params:
+      params.yaml:
+        data:
+          processed_dir: data/processed
+          splits:
+          - train
+          - val
+          - test
+          healthy_label: healthy
+          disease_classes:
+          - miner
+          - rust
+          - phoma
+          segmentation:
+            source_name: BRACOT
+            source_url: https://data.mendeley.com/datasets/pmkbyjpf6k/1
+            raw_dir: data/raw/segmentation/bracot
+            annotation_format: via
+            annotations_file: ''
+            manifest_file: ''
+            split_ratios:
+              train: 0.7
+              val: 0.15
+              test: 0.15
+          classification:
+            source_name: Coffee leaf diseases (Kaggle)
+            source_url: 
+              https://www.kaggle.com/datasets/badasstechie/coffee-leaf-diseases
+            raw_dir: data/raw/classification/coffee-leaf-diseases
+            train_labels_file: train_classes.csv
+            test_labels_file: test_classes.csv
+            mask_colors_file: mask_colors.csv
+            id_column: id
+            images_dir: images
+            masks_dir: masks
+            validation_fraction: 0.15
+          mask_background: true
+          mask_fill_rgb:
+          - 124
+          - 116
+          - 104
+          crop_padding_ratio: 0.05
+          min_crop_size: 32
+        seed: 42
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: d19eb9a450c34bc20951d428bffd26a7.dir
+      size: 1463039563
+      nfiles: 3932
+    - path: metrics/data.json
+      hash: md5
+      md5: 63f257ef9a92346a1efe9f2f291cad91
+      size: 1193
+  train_segmenters:
+    cmd: papermill notebooks/train_leaf_segmentation.ipynb 
+      notebooks/train_leaf_segmentation.executed.ipynb --cwd . -p params_path 
+      params.yaml
+    deps:
+    - path: data/processed/segmentation
+      hash: md5
+      md5: 4b54b4f59f06d7e6a07cc4e00759ce5e.dir
+      size: 2258964618
+      nfiles: 603
+    - path: notebooks/train_leaf_segmentation.ipynb
+      hash: md5
+      md5: 975afadc32c930022ead245800bdea11
+      size: 31782
+    - path: pipeline.py
+      hash: md5
+      md5: 3eefd7f39faa869ace88259ebb7d819a
+      size: 97542
+    params:
+      params.yaml:
+        seed: 42
+        segmentation:
+          candidates:
+            yolo11n_seg: yolo11n-seg.pt
+            yolo11s_seg: yolo11s-seg.pt
+          image_size: 640
+          epochs: 100
+          batch_size: 4
+          patience: 20
+          workers: 0
+          device: auto
+          pretrained: true
+          deterministic: true
+    outs:
+    - path: metrics/segmenters.csv
+      hash: md5
+      md5: fd698d6c2bd7d595f51c79c771b06490
+      size: 668
+    - path: metrics/segmenters.json
+      hash: md5
+      md5: 50e4b4a77fa98214d358557e111c53ed
+      size: 1155
+    - path: models/segmenters
+      hash: md5
+      md5: 0b28980bb36b7f3a26e59234a38b0229.dir
+      size: 59064237
+      nfiles: 5
+  train_classifiers:
+    cmd: papermill notebooks/train_disease_classification.ipynb 
+      notebooks/train_disease_classification.executed.ipynb --cwd . -p 
+      params_path params.yaml
+    deps:
+    - path: data/processed/classification
+      hash: md5
+      md5: 153ce798d474005a11c16b50f6317907.dir
+      size: 225879414
+      nfiles: 3330
+    - path: notebooks/train_disease_classification.ipynb
+      hash: md5
+      md5: 5272dfa4079b2656925176fb03124bcd
+      size: 43910
+    - path: pipeline.py
+      hash: md5
+      md5: 2a434fef480f1d185a1993ad703bc4eb
+      size: 89476
+    params:
+      params.yaml:
+        classification:
+          candidates:
+            efficientnet_v2_s:
+              architecture: efficientnet_v2_s
+              image_size: 300
+              dropout: 0.4
+              unfreeze_blocks: 3
+            regnet_y_3_2gf:
+              architecture: regnet_y_3_2gf
+              image_size: 224
+              dropout: 0.3
+              unfreeze_blocks: 1
+            convnext_tiny:
+              architecture: convnext_tiny
+              image_size: 224
+              dropout: 0.3
+              unfreeze_blocks: 2
+              batch_size: 4
+            densenet121:
+              architecture: densenet121
+              image_size: 224
+              dropout: 0.3
+              unfreeze_blocks: 2
+          augmentation:
+            crop_scale:
+            - 0.85
+            - 1.0
+            crop_ratio:
+            - 0.9
+            - 1.1
+            rotation_degrees: 20
+            color_jitter: 0.2
+            gaussian_blur_probability: 0.1
+            random_erasing_probability: 0.1
+          epochs: 20
+          batch_size: 8
+          workers: 0
+          pretrained: true
+          backbone_lr: 1e-05
+          head_lr: 0.001
+          weight_decay: 0.01
+          label_smoothing: 0.05
+          patience: 6
+        data.disease_classes:
+        - miner
+        - rust
+        - phoma
+        data.healthy_label: healthy
+        data.mask_background: true
+        data.mask_fill_rgb:
+        - 124
+        - 116
+        - 104
+        deployment.classifier_confidence: 0.5
+        seed: 42
+    outs:
+    - path: metrics/classification_eda.json
+      hash: md5
+      md5: 14fda79ed005df36baad4470e1ccf231
+      size: 1332
+    - path: metrics/classification_eda.png
+      hash: md5
+      md5: c7e17cafcd6f9ed32ae9df5312ee54e2
+      size: 124911
+    - path: metrics/classifier_comparison.png
+      hash: md5
+      md5: c0bf81905407cd4c51cd15b9e3d17c2d
+      size: 149757
+    - path: metrics/classifier_confusion_matrices.png
+      hash: md5
+      md5: 31e3ffbc99a6572fde706a11c6403fca
+      size: 348990
+    - path: metrics/classifier_training_curves.png
+      hash: md5
+      md5: 53c0426893c8b85d19031af57563bf49
+      size: 406062
+    - path: metrics/classifiers.csv
+      hash: md5
+      md5: 78b529926863c1d3a7262f347040b7e0
+      size: 1430
+    - path: metrics/classifiers.json
+      hash: md5
+      md5: e0bf7897820ca2aa541f00545a81bb88
+      size: 12649
+    - path: models/classifiers
+      hash: md5
+      md5: 7f5f845a4af1e4548afb68cc7614e4af.dir
+      size: 293613393
+      nfiles: 12
+  select:
+    cmd: python pipeline.py select
+    deps:
+    - path: data/processed/dataset_manifest.json
+      hash: md5
+      md5: 4107e260c08dc5f5c8407c9fb14976f9
+      size: 2244
+    - path: metrics/classifiers.json
+      hash: md5
+      md5: e0bf7897820ca2aa541f00545a81bb88
+      size: 12649
+    - path: metrics/segmenters.json
+      hash: md5
+      md5: 50e4b4a77fa98214d358557e111c53ed
+      size: 1155
+    - path: models/classifiers
+      hash: md5
+      md5: 7f5f845a4af1e4548afb68cc7614e4af.dir
+      size: 293613393
+      nfiles: 12
+    - path: models/segmenters
+      hash: md5
+      md5: 0b28980bb36b7f3a26e59234a38b0229.dir
+      size: 59064237
+      nfiles: 5
+    - path: pipeline.py
+      hash: md5
+      md5: 3eefd7f39faa869ace88259ebb7d819a
+      size: 97542
+    params:
+      params.yaml:
+        classification.candidates:
+          efficientnet_v2_s:
+            architecture: efficientnet_v2_s
+            image_size: 300
+            dropout: 0.4
+            unfreeze_blocks: 3
+          regnet_y_3_2gf:
+            architecture: regnet_y_3_2gf
+            image_size: 224
+            dropout: 0.3
+            unfreeze_blocks: 1
+          convnext_tiny:
+            architecture: convnext_tiny
+            image_size: 224
+            dropout: 0.3
+            unfreeze_blocks: 2
+            batch_size: 4
+          densenet121:
+            architecture: densenet121
+            image_size: 224
+            dropout: 0.3
+            unfreeze_blocks: 2
+        data.disease_classes:
+        - miner
+        - rust
+        - phoma
+        data.healthy_label: healthy
+        deployment:
+          detector_confidence: 0.25
+          classifier_confidence: 0.5
+          image_size: 640
+          export_onnx: false
+          onnx_opset: 17
+        selection:
+          deployment_weights:
+            segmenter_map50_95: 0.35
+            segmenter_recall: 0.15
+            classifier_macro_f1: 0.35
+            classifier_min_class_recall: 0.15
+          segmentation:
+            min_map50_95: 0.45
+            min_recall: 0.65
+            weights:
+              map50_95: 0.7
+              recall: 0.2
+              latency: 0.07
+              size: 0.03
+          classification:
+            min_macro_f1: 0.85
+            min_class_recall: 0.7
+            weights:
+              macro_f1: 0.7
+              min_class_recall: 0.2
+              latency: 0.07
+              size: 0.03
+    outs:
+    - path: deployment
+      hash: md5
+      md5: f661547859393906d68047d86106555f.dir
+      size: 117364102
+      nfiles: 3
+    - path: metrics/leaderboard.csv
+      hash: md5
+      md5: 6c821ea4fb453976d4166dbf14d2c937
+      size: 428
+    - path: metrics/selection.json
+      hash: md5
+      md5: 2cbcf5fcfc70b21e9858d802a6793072
+      size: 234
+  publish:
+    cmd: python pipeline.py publish
+    deps:
+    - path: deployment
+      hash: md5
+      md5: f661547859393906d68047d86106555f.dir
+      size: 117364102
+      nfiles: 3
+    - path: metrics/classification_eda.json
+      hash: md5
+      md5: 14fda79ed005df36baad4470e1ccf231
+      size: 1332
+    - path: metrics/classification_eda.png
+      hash: md5
+      md5: c7e17cafcd6f9ed32ae9df5312ee54e2
+      size: 124911
+    - path: metrics/classifier_comparison.png
+      hash: md5
+      md5: c0bf81905407cd4c51cd15b9e3d17c2d
+      size: 149757
+    - path: metrics/classifier_confusion_matrices.png
+      hash: md5
+      md5: 31e3ffbc99a6572fde706a11c6403fca
+      size: 348990
+    - path: metrics/classifier_training_curves.png
+      hash: md5
+      md5: 53c0426893c8b85d19031af57563bf49
+      size: 406062
+    - path: metrics/classifiers.csv
+      hash: md5
+      md5: 78b529926863c1d3a7262f347040b7e0
+      size: 1430
+    - path: metrics/classifiers.json
+      hash: md5
+      md5: e0bf7897820ca2aa541f00545a81bb88
+      size: 12649
+    - path: metrics/data.json
+      hash: md5
+      md5: 63f257ef9a92346a1efe9f2f291cad91
+      size: 1193
+    - path: metrics/segmenters.json
+      hash: md5
+      md5: 50e4b4a77fa98214d358557e111c53ed
+      size: 1155
+    - path: metrics/selection.json
+      hash: md5
+      md5: 2cbcf5fcfc70b21e9858d802a6793072
+      size: 234
+    - path: pipeline.py
+      hash: md5
+      md5: 3eefd7f39faa869ace88259ebb7d819a
+      size: 97542
+    params:
+      params.yaml:
+        dagshub:
+          enabled: true
+          repo_owner: Anh467
+          repo_name: CoffeeLeaf-AI
+          experiment_name: coffee-leaf-training
+          registered_model_name: CoffeeLeaf-AI-Pipeline
+          promotion:
+            min_score_improvement: 0.005
+            allow_first_model: true
+            allow_evaluation_change: false
+            required_git_branch: main
+    outs:
+    - path: metrics/publish.json
+      hash: md5
+      md5: 1b81b2bd5cededf90386e50d3231b901
+      size: 309
